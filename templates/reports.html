@@ -1,0 +1,62 @@
+
+{% extends "base.html" %}
+
+{% block title %}Reports | CloudBank{% endblock %}
+{% block page_heading %}Reports{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Analytics & Reports</h1>
+        <p>Analyze transaction activity across different periods.</p>
+    </div>
+
+    <a href="{{ url_for('export_api') }}" class="button button-primary">
+        Export CSV
+    </a>
+</div>
+
+<section class="panel">
+
+    <div class="table-title-row">
+
+        <div>
+            <h2>Transaction Summary</h2>
+            <p class="muted">
+                Select a period to generate your report.
+            </p>
+        </div>
+
+        <select id="reportPeriod" class="select-control">
+            <option value="daily">Daily Report</option>
+            <option value="monthly">Monthly Report</option>
+            <option value="yearly">Yearly Report</option>
+        </select>
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Period</th>
+                    <th>Transactions</th>
+                    <th>Deposits (₹)</th>
+                    <th>Withdrawals (₹)</th>
+                </tr>
+            </thead>
+
+            <tbody id="reportsTable">
+                <tr>
+                    <td colspan="4">Loading reports...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

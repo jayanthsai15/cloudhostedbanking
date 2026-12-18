@@ -1,0 +1,87 @@
+
+{% extends "base.html" %}
+
+{% block title %}Payments | CloudBank{% endblock %}
+{% block page_heading %}Payments{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Payment Center</h1>
+        <p>Record and review payment entries.</p>
+    </div>
+</div>
+
+<section class="panel">
+
+    <h2>Create Payment Record</h2>
+
+    <p class="muted">
+        This is a simulated payment feature. No real money is transferred.
+    </p>
+
+    <form id="paymentForm" class="inline-form">
+
+        <input
+            type="text"
+            id="recipient"
+            placeholder="Recipient Name"
+            required
+        >
+
+        <select id="paymentMethod">
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="UPI">UPI</option>
+            <option value="Card">Card</option>
+        </select>
+
+        <input
+            type="number"
+            id="paymentAmount"
+            placeholder="Payment Amount"
+            min="0.01"
+            step="0.01"
+            required
+        >
+
+        <button type="submit" class="button button-primary">
+            Record Payment
+        </button>
+
+    </form>
+
+    <p id="paymentMessage" class="form-message"></p>
+
+</section>
+
+<section class="panel">
+
+    <h2>Payment History</h2>
+
+    <div class="table-wrap">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Payment ID</th>
+                    <th>Recipient</th>
+                    <th>Payment Method</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="paymentsTable">
+                <tr>
+                    <td colspan="6">Loading payments...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

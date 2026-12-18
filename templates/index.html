@@ -1,0 +1,126 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CloudBank{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Account Transaction Activity Center</h1>
+        <p>Welcome to your CloudBank Analytics dashboard.</p>
+    </div>
+    <a href="{{ url_for('export_api') }}" class="button button-primary">
+        Export Transactions
+    </a>
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="panel">
+        <h3>Total Deposit Value</h3>
+        <h2 id="totalDeposits">₹0</h2>
+        <p class="muted">Total deposits recorded</p>
+    </div>
+
+    <div class="panel">
+        <h3>Total Withdrawals</h3>
+        <h2 id="totalWithdrawals">₹0</h2>
+        <p class="muted">Total withdrawals recorded</p>
+    </div>
+
+    <div class="panel">
+        <h3>Total Transactions</h3>
+        <h2 id="totalTransactions">0</h2>
+        <p class="muted">Recorded transactions</p>
+    </div>
+
+    <div class="panel">
+        <h3>Deposit Count</h3>
+        <h2 id="depositCount">0</h2>
+        <p class="muted">Number of deposits</p>
+    </div>
+
+    <div class="panel">
+        <h3>Withdrawal Count</h3>
+        <h2 id="withdrawalCount">0</h2>
+        <p class="muted">Number of withdrawals</p>
+    </div>
+
+</div>
+
+<div class="dashboard-grid">
+
+    <section class="panel chart-panel">
+        <h2>Transaction Activity</h2>
+        <div class="chart-area">
+            <canvas id="activityChart"></canvas>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Monthly Spending Limit</h2>
+        <h3 id="spendValue">₹0</h3>
+        <div class="progress-line">
+            <span id="spendBar" style="width:0%"></span>
+        </div>
+        <p class="muted">Illustrative limit: ₹98,000</p>
+
+        <h2>Activity Score</h2>
+        <div class="score-row">
+            <b id="activityScore">0</b>
+            <span>/ 100</span>
+        </div>
+        <div class="score-bars" id="scoreBars"></div>
+        <p class="muted">Illustrative activity indicator, not a credit score.</p>
+    </section>
+
+</div>
+
+<section class="panel table-panel">
+
+    <div class="table-title-row">
+        <div>
+            <h2>Recent Transactions</h2>
+            <p class="muted">Latest recorded account activity</p>
+        </div>
+
+        <input
+            type="text"
+            id="quickSearch"
+            class="search-input"
+            placeholder="Search customer or transaction ID"
+        >
+    </div>
+
+    <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="All">All</button>
+        <button class="filter-tab" data-filter="Deposit">Deposits</button>
+        <button class="filter-tab" data-filter="Withdrawal">Withdrawals</button>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Customer</th>
+                    <th>Type</th>
+                    <th>Reference ID</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="dashboardTransactions">
+                <tr>
+                    <td colspan="6">Loading transactions...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}

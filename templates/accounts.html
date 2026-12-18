@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+
+{% block title %}Accounts | CloudBank{% endblock %}
+{% block page_heading %}Accounts{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Account Management</h1>
+        <p>View and manage customer accounts.</p>
+    </div>
+
+    <button class="button button-primary" id="showAccountForm">
+        + Add Account
+    </button>
+</div>
+
+<section class="panel">
+
+    <h2>Create New Account</h2>
+
+    <form id="accountForm" class="inline-form hidden">
+
+        <input
+            type="text"
+            id="accountNumber"
+            placeholder="Account Number"
+            required
+        >
+
+        <input
+            type="text"
+            id="accountCustomer"
+            placeholder="Customer Name"
+            required
+        >
+
+        <select id="accountType">
+            <option value="Savings">Savings</option>
+            <option value="Current">Current</option>
+            <option value="Salary">Salary</option>
+        </select>
+
+        <input
+            type="number"
+            id="accountBalance"
+            placeholder="Opening Balance"
+            min="0"
+            step="0.01"
+            required
+        >
+
+        <button type="submit" class="button button-primary">
+            Save Account
+        </button>
+
+    </form>
+
+    <p id="accountMessage" class="form-message"></p>
+
+</section>
+
+<section class="panel">
+
+    <h2>Customer Account Directory</h2>
+
+    <div class="table-wrap">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Account Number</th>
+                    <th>Customer Name</th>
+                    <th>Account Type</th>
+                    <th>Balance</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="accountsTable">
+                <tr>
+                    <td colspan="5">Loading accounts...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}
