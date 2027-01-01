@@ -1,3 +1,4 @@
+
 /* =====================================
    CLOUDBANK ANALYTICS - MAIN STYLESHEET
 ===================================== */
@@ -533,12 +534,14 @@ textarea:focus {
 }
 
 /* LOGIN PAGE */
+
 .cloudbank-logo {
     width: 55px;
     height: 55px;
     object-fit: contain;
     border-radius: 8px;
 }
+
 .login-page {
     min-height: 100vh;
     display: grid;
@@ -603,6 +606,35 @@ textarea:focus {
 
 .login-card label {
     font-weight: 600;
+}
+
+/* REMEMBER ME CHECKBOX */
+
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    margin: 2px 0 8px;
+}
+
+.remember {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-card .remember input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    flex: 0 0 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
 }
 
 .login-button {
